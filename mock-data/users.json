@@ -1,0 +1,42 @@
+[
+  {
+    "id": 101,
+    "name": "Aarav Sharma",
+    "email": "aarav@smartadmin.io",
+    "role": "Admin",
+    "status": "Active",
+    "lastActive": "2 mins ago"
+  },
+  {
+    "id": 102,
+    "name": "Maya Patel",
+    "email": "maya@smartadmin.io",
+    "role": "Manager",
+    "status": "Active",
+    "lastActive": "12 mins ago"
+  },
+  {
+    "id": 103,
+    "name": "Rohan Gupta",
+    "email": "rohan@smartadmin.io",
+    "role": "Analyst",
+    "status": "Invited",
+    "lastActive": "Pending setup"
+  },
+  {
+    "id": 104,
+    "name": "Nina Thomas",
+    "email": "nina@smartadmin.io",
+    "role": "Support",
+    "status": "Suspended",
+    "lastActive": "3 days ago"
+  },
+  {
+    "id": 105,
+    "name": "Kabir Mehta",
+    "email": "kabir@smartadmin.io",
+    "role": "Analyst",
+    "status": "Active",
+    "lastActive": "31 mins ago"
+  }
+]
