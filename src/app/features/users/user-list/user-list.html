@@ -1,0 +1,147 @@
+<section class="users-layout">
+  <article class="user-form-card">
+    <div class="card-heading">
+      <div>
+        <p class="section-label">User Management</p>
+        <h2>{{ editingUserId ? 'Edit user' : 'Add user' }}</h2>
+      </div>
+      @if (editingUserId) {
+        <button type="button" class="ghost-button" (click)="resetForm()">Cancel</button>
+      }
+    </div>
+
+    <form [formGroup]="userForm" (ngSubmit)="saveUser()">
+      <div class="form-grid">
+        <label>
+          <span>Name</span>
+          <input formControlName="name" placeholder="Enter full name" />
+          @if (hasControlError('name', 'required')) {
+            <small class="field-error">Name is required.</small>
+          }
+          @if (hasControlError('name', 'minlength')) {
+            <small class="field-error">Name must be at least 3 characters.</small>
+          }
+        </label>
+
+        <label>
+          <span>Email</span>
+          <input formControlName="email" placeholder="Enter email address" />
+          @if (hasControlError('email', 'required')) {
+            <small class="field-error">Email is required.</small>
+          }
+          @if (hasControlError('email', 'email')) {
+            <small class="field-error">Enter a valid email address.</small>
+          }
+        </label>
+
+        <label>
+          <span>Role</span>
+          <select formControlName="role">
+            @for (role of roles; track role) {
+              <option [value]="role">{{ role }}</option>
+            }
+          </select>
+        </label>
+
+        <label>
+          <span>Status</span>
+          <select formControlName="status">
+            @for (status of statuses; track status) {
+              <option [value]="status">{{ status }}</option>
+            }
+          </select>
+        </label>
+      </div>
+
+      <button type="submit" class="primary-button" [disabled]="isSaving()">
+        {{ isSaving() ? 'Saving...' : editingUserId ? 'Update user' : 'Create user' }}
+      </button>
+    </form>
+  </article>
+
+  <article class="table-card">
+    <div class="card-heading">
+      <div>
+        <p class="section-label">Directory</p>
+        <h2>Team members</h2>
+      </div>
+
+      <div class="table-tools">
+        <select class="sort-select" [value]="sortBy()" (change)="changeSort($any($event.target).value)">
+          <option value="name">Sort by name</option>
+          <option value="role">Sort by role</option>
+          <option value="status">Sort by status</option>
+        </select>
+
+        <input
+          class="search-input"
+          [value]="search()"
+          (input)="search.set($any($event.target).value); currentPage.set(1)"
+          placeholder="Search users, roles, status"
+        />
+      </div>
+    </div>
+
+    @if (isLoading()) {
+      <div class="empty-state loading-state">Loading users...</div>
+    } @else {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th>Last Active</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (user of paginatedUsers(); track user.id) {
+            <tr>
+              <td>
+                <strong>{{ user.name }}</strong>
+                <span>{{ user.email }}</span>
+              </td>
+              <td>{{ user.role }}</td>
+              <td>
+                <span class="status-pill" [class.invited]="user.status === 'Invited'" [class.suspended]="user.status === 'Suspended'">
+                  {{ user.status }}
+                </span>
+              </td>
+              <td>{{ user.lastActive }}</td>
+              <td class="actions">
+                <button type="button" class="ghost-button" (click)="editUser(user)">Edit</button>
+                <button type="button" class="danger-button" (click)="requestDelete(user)">Delete</button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="5" class="empty-state">No users match your search.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination-bar">
+      <button type="button" class="ghost-button" (click)="previousPage()" [disabled]="currentPage() === 1">Previous</button>
+      <span>Page {{ currentPage() }} of {{ totalPages() }}</span>
+      <button type="button" class="ghost-button" (click)="nextPage()" [disabled]="currentPage() === totalPages()">Next</button>
+    </div>
+    }
+  </article>
+
+  @if (pendingDeleteUser(); as user) {
+    <div class="modal-backdrop">
+      <div class="confirm-modal">
+        <p class="section-label">Confirm Delete</p>
+        <h3>Delete {{ user.name }}?</h3>
+        <p>This action removes the account from the directory and cannot be undone.</p>
+        <div class="modal-actions">
+          <button type="button" class="ghost-button" (click)="cancelDelete()">Cancel</button>
+          <button type="button" class="danger-button" (click)="confirmDelete()">Delete user</button>
+        </div>
+      </div>
+    </div>
+  }
+</section>

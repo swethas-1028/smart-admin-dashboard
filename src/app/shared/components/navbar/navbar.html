@@ -1,0 +1,18 @@
+<header class="topbar">
+  <div>
+    <p class="eyebrow">Operations Center</p>
+    <h1>Smart Admin Dashboard</h1>
+  </div>
+
+  <div class="topbar-actions">
+    <div class="user-chip">
+      <span class="avatar">{{ userInitials() }}</span>
+      <div>
+        <strong>{{ currentUser()?.role || 'System Admin' }}</strong>
+        <p>{{ currentUser()?.email || 'admin@smartadmin.io' }}</p>
+      </div>
+    </div>
+
+    <button type="button" class="logout-button" (click)="logout()">Logout</button>
+  </div>
+</header>

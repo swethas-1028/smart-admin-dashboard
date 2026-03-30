@@ -1,0 +1,43 @@
+<div class="login-card">
+  <p class="section-label">Sign In</p>
+  <h2>Access the admin workspace</h2>
+  <p class="login-copy">Use the demo credentials below to enter the secure dashboard.</p>
+
+  <form [formGroup]="loginForm" (ngSubmit)="login()">
+    <label>
+      <span>Username</span>
+      <input formControlName="username" placeholder="admin" />
+      @if (hasControlError('username', 'required')) {
+        <small class="field-error">Username is required.</small>
+      }
+      @if (hasControlError('username', 'minlength')) {
+        <small class="field-error">Username must be at least 3 characters.</small>
+      }
+    </label>
+
+    <label>
+      <span>Password</span>
+      <input formControlName="password" type="password" placeholder="admin" />
+      @if (hasControlError('password', 'required')) {
+        <small class="field-error">Password is required.</small>
+      }
+      @if (hasControlError('password', 'minlength')) {
+        <small class="field-error">Password must be at least 4 characters.</small>
+      }
+    </label>
+
+    <button type="submit" class="login-button" [disabled]="isSubmitting()">
+      {{ isSubmitting() ? 'Signing in...' : 'Login' }}
+    </button>
+  </form>
+
+  <div class="login-hint">
+    <strong>Demo credentials</strong>
+    <span>`admin` / `admin`</span>
+  </div>
+
+  <div class="login-footer">
+    <span>Need a new account?</span>
+    <a routerLink="/auth/register">Create account</a>
+  </div>
+</div>

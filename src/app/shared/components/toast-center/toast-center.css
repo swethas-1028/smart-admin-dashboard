@@ -1,0 +1,37 @@
+.toast-stack {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1200;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.toast-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 280px;
+  max-width: 360px;
+  padding: 0.9rem 1rem;
+  border-radius: 1rem;
+  color: #fff;
+  background: #0f172a;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.22);
+}
+
+.toast-card.success {
+  background: #166534;
+}
+
+.toast-card.error {
+  background: #b91c1c;
+}
+
+.toast-card button {
+  margin-left: auto;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font-weight: 700;
+}

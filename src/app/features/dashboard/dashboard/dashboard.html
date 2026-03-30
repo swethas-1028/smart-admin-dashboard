@@ -1,0 +1,65 @@
+<section class="dashboard-grid">
+  <div class="hero-card">
+    <div>
+      <p class="section-label">Overview</p>
+      <h2>Welcome back, admin.</h2>
+      <p class="hero-copy">
+        Here is the latest operational snapshot across users, access activity, and platform health.
+      </p>
+    </div>
+
+    <div class="hero-highlight">
+      <span>Monthly Growth</span>
+      <strong>+18.4%</strong>
+      <p>Based on user activity and team expansion</p>
+    </div>
+  </div>
+
+  <div class="metric-grid">
+    @for (metric of metrics(); track metric.label) {
+      <article class="metric-card">
+        <p>{{ metric.label }}</p>
+        <strong>{{ metric.value }}</strong>
+        <span>{{ metric.detail }}</span>
+      </article>
+    }
+  </div>
+
+  <article class="panel chart-panel">
+    <div class="panel-heading">
+      <div>
+        <p class="section-label">Analytics</p>
+        <h3>Weekly activity trend</h3>
+      </div>
+      <span class="badge positive">Healthy</span>
+    </div>
+
+    <div class="chart-wrap">
+      <canvas #activityChart></canvas>
+    </div>
+  </article>
+
+  <article class="panel">
+    <div class="panel-heading">
+      <div>
+        <p class="section-label">User Snapshot</p>
+        <h3>Recently updated accounts</h3>
+      </div>
+    </div>
+
+    <div class="user-list">
+      @for (user of recentUsers(); track user.id) {
+        <div class="user-row">
+          <div>
+            <strong>{{ user.name }}</strong>
+            <p>{{ user.email }}</p>
+          </div>
+          <div class="user-meta">
+            <span>{{ user.role }}</span>
+            <small>{{ user.lastActive }}</small>
+          </div>
+        </div>
+      }
+    </div>
+  </article>
+</section>

@@ -1,0 +1,60 @@
+<div class="register-card">
+  <p class="section-label">Create Account</p>
+  <h2>Set up a workspace login</h2>
+  <p class="register-copy">
+    Create a local mock account for this demo and then sign in with it.
+  </p>
+
+  <form [formGroup]="registerForm" (ngSubmit)="register()">
+    <label>
+      <span>Username</span>
+      <input formControlName="username" placeholder="Enter username" />
+      @if (hasControlError('username', 'required')) {
+        <small class="field-error">Username is required.</small>
+      }
+      @if (hasControlError('username', 'minlength')) {
+        <small class="field-error">Username must be at least 3 characters.</small>
+      }
+    </label>
+
+    <label>
+      <span>Email</span>
+      <input formControlName="email" placeholder="Enter email address" />
+      @if (hasControlError('email', 'required')) {
+        <small class="field-error">Email is required.</small>
+      }
+      @if (hasControlError('email', 'email')) {
+        <small class="field-error">Enter a valid email address.</small>
+      }
+    </label>
+
+    <label>
+      <span>Password</span>
+      <input formControlName="password" type="password" placeholder="Create password" />
+      @if (hasControlError('password', 'required')) {
+        <small class="field-error">Password is required.</small>
+      }
+      @if (hasControlError('password', 'minlength')) {
+        <small class="field-error">Password must be at least 4 characters.</small>
+      }
+    </label>
+
+    <label>
+      <span>Role</span>
+      <select formControlName="role">
+        @for (role of roles; track role) {
+          <option [value]="role">{{ role }}</option>
+        }
+      </select>
+    </label>
+
+    <button type="submit" class="register-button" [disabled]="isSubmitting()">
+      {{ isSubmitting() ? 'Creating account...' : 'Create account' }}
+    </button>
+  </form>
+
+  <div class="register-footer">
+    <span>Already have an account?</span>
+    <a routerLink="/auth/login">Back to login</a>
+  </div>
+</div>

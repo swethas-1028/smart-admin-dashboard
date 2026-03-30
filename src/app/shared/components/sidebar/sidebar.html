@@ -1,0 +1,23 @@
+<aside class="sidebar">
+  <div class="brand">
+    <span class="brand-mark">S</span>
+    <div>
+      <strong>Smart Admin</strong>
+      <p>Enterprise Console</p>
+    </div>
+  </div>
+
+  <nav class="nav-links">
+    <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      Dashboard
+    </a>
+    <a routerLink="/users" routerLinkActive="active">Users</a>
+    <a routerLink="/unauthorized" routerLinkActive="active">Access Policy</a>
+  </nav>
+
+  <div class="sidebar-card">
+    <p class="sidebar-label">System Status</p>
+    <strong>All services healthy</strong>
+    <span>99.98% uptime this month</span>
+  </div>
+</aside>
